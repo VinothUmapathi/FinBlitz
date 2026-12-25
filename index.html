@@ -11,6 +11,26 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <section id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="brand auth-brand"><div class="brand-mark">₹</div><div><strong>FinPilot</strong><small>Private account access</small></div></div>
+      <p class="eyebrow">SUPABASE AUTHENTICATION</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to open FinPilot on this device. Your transactions remain in this browser for now.</p>
+      <form id="loginForm">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" autocomplete="username" placeholder="you@example.com" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+        <button class="primary-btn" id="loginButton" type="submit">Sign in</button>
+      </form>
+      <p id="authMessage" class="auth-message" role="status">Enter your Supabase account details to continue.</p>
+      <button id="forgotPassword" class="text-btn" type="button">Forgot password?</button>
+      <p class="tiny auth-footnote">Authentication is connected to Supabase. Cloud transaction sync is not enabled in this version.</p>
+    </div>
+  </section>
+
   <header class="topbar">
     <div class="brand"><div class="brand-mark">₹</div><div><strong>FinPilot</strong><small>Personal Finance</small></div></div>
     <button class="icon-btn" id="backupTop" aria-label="Backup and restore">⇧</button>
@@ -87,9 +107,12 @@
     <p class="eyebrow">PREFERENCES & DATA</p><h1>Settings</h1>
     <div class="panel-card settings-card"><div><strong>Local storage</strong><p>Transactions are stored in this browser using IndexedDB.</p></div><span class="status-ok">ON DEVICE</span></div>
     <div class="panel-card"><h3>Backup & restore</h3><p class="muted">Export a copy of your data or restore a previous FinPilot backup.</p><button class="primary-btn" id="exportBtn">⇩ Download backup</button><label class="file-label" for="importFile">⇧ Restore from backup</label><input type="file" id="importFile" accept="application/json,.json" hidden><p class="tiny" id="backupStatus"></p></div>
+    <div class="panel-card"><h3>Account</h3><p class="muted" id="accountEmail">Signed in</p><button class="danger-btn" id="logoutBtn" type="button">Sign out</button></div>
     <div class="panel-card"><h3>Data safety</h3><ul class="safety-list"><li>Data is kept in this browser on this device.</li><li>Clearing browser data may delete your records.</li><li>Export backups regularly and keep them somewhere safe.</li><li>This first version does not sync between devices.</li></ul></div>
     <button class="danger-btn" id="clearBtn">Delete all local transactions</button>
   </section>
 </body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
 <script src="app.js"></script>
 </html>

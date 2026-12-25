@@ -34,3 +34,20 @@ Settings → Download backup creates a JSON backup. Restore replaces all existin
 - No account sync, bank connectivity, investment valuation or cloud AI.
 - No encryption of the live IndexedDB database in this version.
 - Backup JSON is not encrypted. Keep it private.
+
+
+## Supabase authentication update (V1)
+
+This version adds email/password sign-in using Supabase. It does **not** sync transaction data to Supabase. Existing IndexedDB transaction records remain local to the browser.
+
+### Configure before deploying
+
+1. Open `auth.js`.
+2. Replace `PASTE_YOUR_PROJECT_URL_HERE` with your Supabase Project URL.
+3. Replace `PASTE_YOUR_PUBLISHABLE_KEY_HERE` with your Supabase Publishable Key (or legacy anon public key).
+4. Never use a `service_role` key or a `sb_secret_...` key in this browser app.
+5. In Supabase Authentication → URL Configuration, set the Site URL and allowed redirect URL to your GitHub Pages URL: `https://vinothumapathi.github.io/FinBitz/`.
+6. Commit and push all updated files to GitHub Pages.
+7. Open the website, sign in using the user created in Supabase, and test sign-out/sign-in.
+
+The Supabase JS library is loaded from jsDelivr, so the first authentication attempt requires internet access. Existing local transaction functionality remains in `app.js`.
