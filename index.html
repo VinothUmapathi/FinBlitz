@@ -15,7 +15,19 @@
   <section id="authGate" class="auth-gate">
     <div class="auth-card">
       <div class="brand auth-brand"><div class="brand-mark">₹</div><div><strong>FinPilot</strong><small>Private account access</small></div></div>
-      <p class="eyebrow">SUPABASE AUTHENTICATION</p>
+      <section id="recoveryPanel" class="hidden">
+        <h1>Set a new password</h1>
+        <p class="muted">Choose a new password for your FinPilot account.</p>
+        <form id="recoveryForm">
+          <label for="newPassword">New password</label>
+          <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+          <label for="confirmPassword">Confirm new password</label>
+          <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+          <button class="primary-btn" id="savePasswordButton" type="submit">Update password</button>
+        </form>
+        <p id="recoveryMessage" class="auth-message" role="status"></p>
+      </section>
+      <div id="loginPanel">\n      <p class="eyebrow">SUPABASE AUTHENTICATION</p>
       <h1>Welcome back</h1>
       <p class="muted">Sign in to open FinPilot on this device. Your transactions remain in this browser for now.</p>
       <form id="loginForm">

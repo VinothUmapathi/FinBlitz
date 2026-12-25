@@ -51,3 +51,13 @@ This version adds email/password sign-in using Supabase. It does **not** sync tr
 7. Open the website, sign in using the user created in Supabase, and test sign-out/sign-in.
 
 The Supabase JS library is loaded from jsDelivr, so the first authentication attempt requires internet access. Existing local transaction functionality remains in `app.js`.
+
+
+## Password recovery update
+
+This version adds a password recovery form. When a Supabase recovery link is opened, FinPilot displays a Set a new password screen and calls `auth.updateUser({ password })`.
+
+Before deploying:
+- Preserve your actual Project URL and Publishable Key in `auth.js` (the downloaded file contains placeholders).
+- Upload `index.html`, `auth.js`, and `styles.css` to the repository root.
+- Ensure the Supabase Authentication URL Configuration allows `https://vinothumapathi.github.io/FinBitz/` as a redirect URL.
