@@ -1,7 +1,7 @@
 // FinPilot authentication and password recovery.
 // Cloud transaction sync is intentionally not enabled.
-const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_URL = "https://woncxcrlxyavmkuylrki.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_K8T79L_2QpSNElV0k6WxIw_VSiuF_MD";
 
 (() => {
   const gate = document.getElementById("authGate");
@@ -13,7 +13,7 @@ const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
   const recoveryForm = document.getElementById("recoveryForm");
   const recoveryMessage = document.getElementById("recoveryMessage");
   const savePasswordButton = document.getElementById("savePasswordButton");
-  const configured = !SUPABASE_URL.includes("https://woncxcrlxyavmkuylrki.supabase.co") && !SUPABASE_PUBLISHABLE_KEY.includes("sb_publishable_K8T79L_2QpSNElV0k6WxIw_VSiuF_MD");
+  const configured = !SUPABASE_URL.includes("PASTE_") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
   let client;
   let recoveryMode = false;
 
