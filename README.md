@@ -1,0 +1,2 @@
+# FinBlitz
+personal Finance app
