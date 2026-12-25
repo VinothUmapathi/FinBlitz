@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123b32">
+  <meta name="description" content="FinPilot personal finance tracker. Your financial records stay on your device.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>FinPilot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">₹</div><div><strong>FinPilot</strong><small>Personal Finance</small></div></div>
+    <button class="icon-btn" id="backupTop" aria-label="Backup and restore">⇧</button>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <div><p class="eyebrow" id="todayLabel">YOUR MONEY, CLEARER</p><h1>Good morning.</h1><p class="muted">A simple view of your financial life.</p></div>
+      <span class="local-pill"><i></i> Stored on this device</span>
+    </section>
+
+    <section class="summary-card">
+      <div class="summary-head"><span>Net cash flow</span><span id="monthLabel"></span></div>
+      <div class="big-number" id="netFlow">₹0</div>
+      <div class="summary-grid">
+        <div><span class="metric-label">Income</span><strong class="income" id="incomeTotal">₹0</strong></div>
+        <div><span class="metric-label">Expenses</span><strong id="expenseTotal">₹0</strong></div>
+      </div>
+      <div class="progress-track"><div id="spendBar"></div></div>
+      <p class="tiny" id="spendHint">Add transactions to see your monthly picture.</p>
+    </section>
+
+    <section class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Recent activity</h2></div><button class="text-btn" id="viewAll">View all</button></section>
+    <section id="recentList" class="transaction-list"><div class="empty-state"><div class="empty-icon">↗</div><strong>No transactions yet</strong><p>Add your first income or expense below.</p></div></section>
+
+    <section class="section-heading insight-heading"><div><p class="eyebrow">FINPILOT INSIGHT</p><h2>Your money snapshot</h2></div><span class="spark">✦</span></section>
+    <section class="insight-card"><div class="insight-icon">✦</div><p id="insightText">Once you add transactions, FinPilot will summarise your income and spending here. Your data stays on this device.</p></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home"><span>⌂</span>Home</button>
+    <button class="nav-item" data-tab="transactions"><span>☷</span>Activity</button>
+    <button class="nav-item add-nav" id="addNav"><span>＋</span></button>
+    <button class="nav-item" data-tab="insights"><span>◫</span>Insights</button>
+    <button class="nav-item" data-tab="settings"><span>⚙</span>Settings</button>
+  </nav>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-title"><div><p class="eyebrow">NEW ENTRY</p><h2 id="formTitle">Add transaction</h2></div><button class="icon-btn close-btn" id="closeModal">×</button></div>
+      <div class="type-switch"><button class="type-btn selected" data-type="expense">Expense</button><button class="type-btn" data-type="income">Income</button></div>
+      <form id="transactionForm">
+        <label for="amount">Amount (₹)</label>
+        <input id="amount" name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required>
+        <div class="form-row">
+          <div><label for="category">Category</label><select id="category" required></select></div>
+          <div><label for="date">Date</label><input id="date" type="date" required></div>
+        </div>
+        <label for="description">Description</label><input id="description" maxlength="100" placeholder="e.g. Grocery shopping">
+        <label for="account">Account / payment method</label><input id="account" maxlength="60" placeholder="e.g. HDFC credit card">
+        <button type="button" class="voice-btn" id="voiceBtn">🎙 Speak transaction</button>
+        <p class="voice-status" id="voiceStatus">Voice entry uses your browser's speech recognition, if supported.</p>
+        <button class="primary-btn" type="submit">Save transaction</button>
+      </form>
+    </section>
+  </div>
+
+  <section class="page-panel hidden" id="activityPanel">
+    <div class="panel-head"><div><p class="eyebrow">YOUR RECORDS</p><h1>Transactions</h1></div><button class="primary-small" id="addFromActivity">＋ Add</button></div>
+    <input class="search-input" id="searchInput" placeholder="Search description or category">
+    <div class="filter-row"><button class="filter-chip selected" data-filter="all">All</button><button class="filter-chip" data-filter="income">Income</button><button class="filter-chip" data-filter="expense">Expenses</button></div>
+    <div id="allList" class="transaction-list"></div>
+  </section>
+
+  <section class="page-panel hidden" id="insightsPanel">
+    <p class="eyebrow">YOUR FINANCIAL PICTURE</p><h1>Insights</h1>
+    <div class="insight-stat-grid"><div class="stat-card"><span>Income this month</span><strong id="insIncome">₹0</strong></div><div class="stat-card"><span>Expenses this month</span><strong id="insExpense">₹0</strong></div><div class="stat-card"><span>Transactions</span><strong id="insCount">0</strong></div><div class="stat-card"><span>Net cash flow</span><strong id="insNet">₹0</strong></div></div>
+    <div class="panel-card"><h3>Spending by category</h3><div id="categoryBreakdown" class="breakdown"></div></div>
+    <p class="privacy-note">These are calculated from confirmed transactions stored in this browser. No cloud AI is used.</p>
+  </section>
+
+  <section class="page-panel hidden" id="settingsPanel">
+    <p class="eyebrow">PREFERENCES & DATA</p><h1>Settings</h1>
+    <div class="panel-card settings-card"><div><strong>Local storage</strong><p>Transactions are stored in this browser using IndexedDB.</p></div><span class="status-ok">ON DEVICE</span></div>
+    <div class="panel-card"><h3>Backup & restore</h3><p class="muted">Export a copy of your data or restore a previous FinPilot backup.</p><button class="primary-btn" id="exportBtn">⇩ Download backup</button><label class="file-label" for="importFile">⇧ Restore from backup</label><input type="file" id="importFile" accept="application/json,.json" hidden><p class="tiny" id="backupStatus"></p></div>
+    <div class="panel-card"><h3>Data safety</h3><ul class="safety-list"><li>Data is kept in this browser on this device.</li><li>Clearing browser data may delete your records.</li><li>Export backups regularly and keep them somewhere safe.</li><li>This first version does not sync between devices.</li></ul></div>
+    <button class="danger-btn" id="clearBtn">Delete all local transactions</button>
+  </section>
+</body>
+<script src="app.js"></script>
+</html>
